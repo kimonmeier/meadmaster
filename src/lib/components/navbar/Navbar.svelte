@@ -34,7 +34,11 @@
 				tabindex="-1"
 				class="dropdown-content menu z-1 mt-3 w-52 menu-sm rounded-box bg-base-200 p-2 shadow"
 			>
-				<li><a href={resolve('/')} data-sveltekit-preload-data>Home</a></li>
+				<li><a href={resolve('/')} data-sveltekit-preload-data>Dashboard</a></li>
+				<li><a href={resolve('/recipes')} data-sveltekit-preload-data>Rezepte</a></li>
+				<li><a href={resolve('/batches')} data-sveltekit-preload-data>Ansätze</a></li>
+				<li><a href={resolve('/contacts')} data-sveltekit-preload-data>Adressbuch</a></li>
+				<li><a href={resolve('/bottles')} data-sveltekit-preload-data>Flaschen-Lager</a></li>
 				<li>
 					<details>
 						<summary>{m.nav_auth()}</summary>

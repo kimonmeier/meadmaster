@@ -1,6 +1,6 @@
 import { BatchState } from '$lib/shared/enums/BatchState';
 import type { BottleMovement } from '$lib/shared/enums/BottleMovement';
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { integer, sqliteTable, text, real } from 'drizzle-orm/sqlite-core';
 
 export * from './auth.schema';
 
@@ -17,7 +17,8 @@ export const recipeIngredient = sqliteTable('recipe_ingredients', {
 		.notNull()
 		.references(() => recipe.id),
 	ingredient: text('ingredient').notNull(),
-	quantity: text('quantity')
+	quantity: real('quantity').notNull().default(0),
+	unit: text('unit').notNull().default('')
 });
 
 export const recipeSteps = sqliteTable('recipe_steps', {
@@ -32,7 +33,17 @@ export const recipeSteps = sqliteTable('recipe_steps', {
 export const person = sqliteTable('persons', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
 	name: text('name').notNull(),
-	email: text('email').notNull().unique()
+	email: text('email').notNull().unique(),
+	phone: text('phone')
+});
+
+export const personWishes = sqliteTable('person_wishes', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	personId: integer('person_id')
+		.notNull()
+		.references(() => person.id),
+	note: text('note').notNull(),
+	date: integer('date').notNull()
 });
 
 export const personAddress = sqliteTable('person_addresses', {
@@ -46,6 +57,14 @@ export const personAddress = sqliteTable('person_addresses', {
 	active: integer('active').notNull().default(1).$type<boolean>()
 });
 
+export const vessels = sqliteTable('vessels', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	name: text('name').notNull(),
+	volume: real('volume').notNull(),
+	material: text('material').notNull(),
+	notes: text('notes')
+});
+
 export const batches = sqliteTable('batches', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
 	name: text('name').notNull(),
@@ -53,6 +72,7 @@ export const batches = sqliteTable('batches', {
 	recipeId: integer('recipe_id')
 		.notNull()
 		.references(() => recipe.id),
+	vesselId: integer('vessel_id').references(() => vessels.id),
 	startDate: integer('start_date').notNull(),
 	state: integer().notNull().default(BatchState.PLANNED).$type<BatchState>().notNull(),
 	endDate: integer('end_date')
@@ -69,13 +89,27 @@ export const batchSteps = sqliteTable('batch_steps', {
 	completed: integer('completed').notNull().default(0).$type<boolean>()
 });
 
+export const batchTransfers = sqliteTable('batch_transfers', {
+	id: integer('id').primaryKey({ autoIncrement: true }),
+	batchId: integer('batch_id')
+		.notNull()
+		.references(() => batches.id),
+	containerName: text('container_name').notNull(),
+	date: integer('date').notNull(),
+	fromState: integer('from_state'),
+	toState: integer('to_state'),
+	note: text('note')
+});
+
 export const batchNotes = sqliteTable('batch_notes', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
 	batchId: integer('batch_id')
 		.notNull()
 		.references(() => batches.id),
 	note: text('note').notNull(),
-	date: integer('date').notNull()
+	date: integer('date').notNull(),
+	alcohol: real('alcohol'),
+	acidity: real('acidity')
 });
 
 export const bottles = sqliteTable('bottles', {
