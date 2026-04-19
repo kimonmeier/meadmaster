@@ -1,4 +1,9 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"hello_world": "Hello, {name} from de!"
+	"footer_copyright": "© 2026 Kimon Meier. All rights reserved.",
+	"footer_github": "GitHub",
+	"logo_alt": "MET Logo",
+	"navbar_brand_utility": "Mead Master",
+	"home_title": "Welcome to Mead Master",
+	"home_description": "Your ultimate tool for crafting the perfect mead. Explore our features and start brewing today!"
 }

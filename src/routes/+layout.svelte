@@ -1,21 +1,26 @@
 <script lang="ts">
-	import type { Pathname } from '$app/types';
-	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
-	import { locales, localizeHref } from '$lib/paraglide/runtime';
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
+	import Loader from '$lib/components/loading/Loader.svelte';
+	import PageHeader from '$lib/components/layout/PageHeader.svelte';
+	import PageFooter from '$lib/components/layout/PageFooter.svelte';
 
 	let { children } = $props();
+
+	let isLoading = $state(false);
+
+	beforeNavigate(() => (isLoading = true));
+	afterNavigate(() => (isLoading = false));
 </script>
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
-{@render children()}
-
-<div style="display:none">
-	{#each locales as locale (locale)}
-		<a
-			href={resolve(localizeHref(page.url.pathname, { locale }) as Pathname)}
-		>{locale}</a>
-	{/each}
-</div>
+{#if isLoading}
+	<Loader />
+{:else}
+	<div class="flex min-h-screen flex-col">
+		<PageHeader />
+		{@render children()}
+		<PageFooter />
+	</div>
+{/if}
