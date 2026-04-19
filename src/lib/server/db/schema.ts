@@ -2,6 +2,8 @@ import { BatchState } from '$lib/shared/enums/BatchState';
 import type { BottleMovement } from '$lib/shared/enums/BottleMovement';
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
+export * from './auth.schema';
+
 export const recipe = sqliteTable('recipes', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
 	name: text('name').notNull(),

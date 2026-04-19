@@ -1,8 +1,0 @@
-{
-	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"footer_copyright": "© 2026 Kimon Meier. All rights reserved.",
-	"footer_disclaimer": "This website is not affiliated with SBB in any way.",
-	"footer_github": "GitHub",
-	"logo_alt": "MET Logo",
-	"navbar_brand_utility": "MeadMaster"
-}

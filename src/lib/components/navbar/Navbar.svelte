@@ -2,6 +2,9 @@
 	import Logo from '$lib/assets/favicon.svg';
 	import { resolve } from '$app/paths';
 	import { m } from '$lib/paraglide/messages.js';
+	import { authClient } from '$lib/client/auth/auth-client';
+
+	const session = authClient.useSession();
 </script>
 
 <div class="navbar">
@@ -32,6 +35,32 @@
 				class="dropdown-content menu z-1 mt-3 w-52 menu-sm rounded-box bg-base-200 p-2 shadow"
 			>
 				<li><a href={resolve('/')} data-sveltekit-preload-data>Home</a></li>
+				<li>
+					<details>
+						<summary>{m.nav_auth()}</summary>
+						<ul class="z-2 p-2">
+							{#if $session.data}
+								<li>
+									<a href={resolve('/auth/profile')} data-sveltekit-preload-data
+										>{m.nav_profile()}</a
+									>
+								</li>
+								<li>
+									<a href={resolve('/auth/logout')} data-sveltekit-preload-data>{m.nav_logout()}</a>
+								</li>
+							{:else}
+								<li>
+									<a href={resolve('/auth/login')} data-sveltekit-preload-data>{m.nav_login()}</a>
+								</li>
+								<li>
+									<a href={resolve('/auth/register')} data-sveltekit-preload-data
+										>{m.nav_register()}</a
+									>
+								</li>
+							{/if}
+						</ul>
+					</details>
+				</li>
 			</ul>
 		</div>
 	</div>
