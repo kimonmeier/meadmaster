@@ -7,6 +7,9 @@ WORKDIR /app
 
 RUN corepack enable
 
+RUN yarn config set network-timeout 600000 -g
+RUN yarn config set registry https://registry.npmjs.org -g
+
 # Install dependencies first for better layer caching.
 COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile
@@ -21,9 +24,7 @@ COPY package.json yarn.lock ./
 
 ARG BETTER_AUTH_SECRET=build-only-secret
 ARG ORIGIN=http://localhost:3000
-ENV DATABASE_URL=database.db
 ENV BETTER_AUTH_SECRET=$BETTER_AUTH_SECRET
-ARG ORIGIN=http://localhost:3000
 ENV DATABASE_URL=database.db
 ENV ORIGIN=$ORIGIN
 
@@ -35,6 +36,9 @@ FROM node:22-bookworm-slim AS prod-deps
 WORKDIR /app
 
 RUN corepack enable
+
+RUN yarn config set network-timeout 600000 -g
+RUN yarn config set registry https://registry.npmjs.org -g
 
 COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile --production=true
